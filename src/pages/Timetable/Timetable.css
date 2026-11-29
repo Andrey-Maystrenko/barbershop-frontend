@@ -370,6 +370,36 @@
     box-shadow: 0 2px 8px rgba(32, 201, 151, 0.3);
 }
 
+.services-button {
+    background: #17a2b8;
+}
+
+.services-button:hover {
+    background: #138496;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(23, 162, 184, 0.3);
+}
+
+/* ===== LANGUAGE TOGGLE ===== */
+.lang-toggle {
+    background: #343a40;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+}
+
+.lang-toggle:hover {
+    background: #23272b;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(52, 58, 64, 0.3);
+}
+
 /* ===== RESPONSIVE ===== */
 @media (max-width: 700px) {
     .timetable-page {

@@ -319,8 +319,8 @@
 .form-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    column-gap: 15px;
     row-gap: 0px;
+    column-gap: 15px;
 }
 
 .form-full {
@@ -340,6 +340,32 @@
     color: #999;
     padding: 20px;
     font-style: italic;
+}
+
+/* ===== LANGUAGE TOGGLE ===== */
+.header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.lang-toggle {
+    background: #343a40;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+}
+
+.lang-toggle:hover {
+    background: #23272b;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(52, 58, 64, 0.3);
 }
 
 /* ===== RESPONSIVE ===== */

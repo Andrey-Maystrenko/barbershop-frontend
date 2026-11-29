@@ -1,17 +1,17 @@
 import React, { useState, useEffect } from 'react';
-// import { useNavigate } from 'react-router-dom';
-import Button from '../../components/common/Button';
 import { serviceService } from '../../services/serviceService';
+import { useLanguage } from '../../i18n/LanguageContext';
+import { monthKey, weekdayKey } from '../../i18n/translations';
 import './Timetable.css';
 
 const Timetable = () => {
-  // const navigate = useNavigate();
   const [currentDate, setCurrentDate] = useState(new Date());
   const [services, setServices] = useState([]);
+  const { t, lang, toggleLanguage } = useLanguage();
 
-  // ===== Get current month and year =====
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth();
+
   // ===== Fetch services for the visible month =====
   useEffect(() => {
     const fetchServices = async () => {
@@ -38,12 +38,6 @@ const Timetable = () => {
     fetchServices();
   }, [year, month]);
 
-  // ===== Month name =====
-  const monthNames = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December'
-  ];
-
   // ===== Navigate months =====
   const goToPreviousMonth = () => {
     setCurrentDate(new Date(year, month - 1, 1));
@@ -62,16 +56,14 @@ const Timetable = () => {
     const firstDay = new Date(year, month, 1);
     const lastDay = new Date(year, month + 1, 0);
     const daysInMonth = lastDay.getDate();
-    const startingDayOfWeek = firstDay.getDay(); // 0 = Sunday, 1 = Monday, etc.
+    const startingDayOfWeek = firstDay.getDay();
 
     const days = [];
 
-    // Add empty cells for days before the 1st of the month
     for (let i = 0; i < startingDayOfWeek; i++) {
       days.push(null);
     }
 
-    // Add all days of the month
     for (let day = 1; day <= daysInMonth; day++) {
       days.push(day);
     }
@@ -81,8 +73,8 @@ const Timetable = () => {
 
   const days = getDaysInMonth();
 
-  // ===== Week day headers =====
-  const weekDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  // ===== Week day headers — translated =====
+  const weekDays = [0, 1, 2, 3, 4, 5, 6].map((i) => t(weekdayKey(i)));
 
   // ===== Check if a day is today =====
   const isToday = (day) => {
@@ -99,18 +91,16 @@ const Timetable = () => {
   const getServicesForDay = (day) => {
     if (!day) return [];
 
-    // Build the date string for this day in local format
     const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 
     return services.filter((service) => {
-      // Extract date portion from the ISO scheduledDate (it's stored as UTC midnight)
       const sDate = new Date(service.scheduledDate);
       const sDateStr = `${sDate.getUTCFullYear()}-${String(sDate.getUTCMonth() + 1).padStart(2, '0')}-${String(sDate.getUTCDate()).padStart(2, '0')}`;
       return sDateStr === dateStr;
     });
   };
 
-  // ===== Format time range (e.g. "19:00-20:30") =====
+  // ===== Format time range =====
   const formatTimeRange = (startTime, duration) => {
     if (!startTime || !duration) return '';
 
@@ -134,16 +124,7 @@ const Timetable = () => {
   const handleAddService = (day) => {
     if (!day) return;
 
-    // Format date as YYYY-MM-DD
-    const selectedDate = new Date(year, month, day);
-    // const formattedDate = selectedDate.toISOString().split('T')[0];
-    // ✅ Format date locally (no UTC conversion)
     const formattedDate = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-
-    // Navigate to Calendar page with the selected date
-    // navigate(`/calendar?date=${formattedDate}`);
-
-    // ✅ Open in new full-scale tab
     const url = `${window.location.origin}/calendar?date=${formattedDate}`;
 
     const link = document.createElement('a');
@@ -153,55 +134,11 @@ const Timetable = () => {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-
   };
 
-  const openMaterialsPage = () => {
-    const url = `${window.location.origin}/materials`;
-    const link = document.createElement('a');
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
-  const openBarbersPage = () => {
-    const url = `${window.location.origin}/barbers`;
-    const link = document.createElement('a');
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
-  const openClientsPage = () => {
-    const url = `${window.location.origin}/clients`;
-    const link = document.createElement('a');
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
-  const openOperationsPage = () => {
-    const url = `${window.location.origin}/operations`;
-    const link = document.createElement('a');
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
-  const openHairstylesPage = () => {
-    const url = `${window.location.origin}/hairstyles`;
+  // ===== Open management pages =====
+  const openPage = (path) => {
+    const url = `${window.location.origin}${path}`;
     const link = document.createElement('a');
     link.href = url;
     link.target = '_blank';
@@ -213,11 +150,9 @@ const Timetable = () => {
 
   // ===== Handle delete button click =====
   const handleDeleteService = async (serviceId, e) => {
-    // Stop the click from bubbling up to the cell
     e.stopPropagation();
 
-    // Ask for confirmation
-    if (!window.confirm('Delete this service?')) {
+    if (!window.confirm(t('deleteServiceConfirm'))) {
       return;
     }
 
@@ -226,11 +161,10 @@ const Timetable = () => {
       await serviceService.delete(serviceId);
       console.log('✅ Deleted');
 
-      // Remove from local state without refetch
       setServices((prev) => prev.filter((s) => s._id !== serviceId));
     } catch (err) {
       console.error('❌ Error deleting service:', err);
-      alert('Failed to delete service');
+      alert(t('deleteServiceFailed'));
     }
   };
 
@@ -249,95 +183,93 @@ const Timetable = () => {
     document.body.removeChild(link);
   };
 
-
   return (
     <div className="timetable-page">
       {/* ===== TOP BAR ===== */}
-      {/* <div className="timetable-topbar">
-        <h2 className="timetable-title">📅 Timetable</h2>
+      <div className="timetable-topbar">
         <div className="topbar-buttons">
           <button
             className="topbar-button materials-button"
-            onClick={openMaterialsPage}
-            title="Open Materials management"
+            onClick={() => openPage('/materials')}
+            title={t('materials')}
           >
-            📦 Materials
+            📦 {t('materials')}
           </button>
           <button
             className="topbar-button barbers-button"
-            onClick={openBarbersPage}
-            title="Open Barbers management"
+            onClick={() => openPage('/barbers')}
+            title={t('barbers')}
           >
-            💈 Barbers
+            💈 {t('barbers')}
+          </button>
+          <button
+            className="topbar-button clients-button"
+            onClick={() => openPage('/clients')}
+            title={t('clients')}
+          >
+            👥 {t('clients')}
+          </button>
+          <button
+            className="topbar-button operations-button"
+            onClick={() => openPage('/operations')}
+            title={t('operations')}
+          >
+            ➕ {t('operations')}
+          </button>
+          <button
+            className="topbar-button hairstyles-button"
+            onClick={() => openPage('/hairstyles')}
+            title={t('hairstyles')}
+          >
+            💇 {t('hairstyles')}
+          </button>
+          <button
+            className="topbar-button services-button"
+            onClick={() => openPage('/services')}
+            title={t('services')}
+          >
+            📋 {t('services')}
+          </button>
+
+          {/* ===== Language toggle ===== */}
+          <button
+            className="lang-toggle"
+            onClick={toggleLanguage}
+            title={t('switchLanguage')}
+          >
+            {lang === 'en' ? 'RU' : 'EN'}
           </button>
         </div>
-      </div> */}
-      <div className="topbar-buttons">
-        <button className="topbar-button materials-button" onClick={openMaterialsPage} title="Open Materials management">
-          📦 Materials
-        </button>
-        <button className="topbar-button barbers-button" onClick={openBarbersPage} title="Open Barbers management">
-          💈 Barbers
-        </button>
-        <button className="topbar-button clients-button" onClick={openClientsPage} title="Open Clients management">
-          👥 Clients
-        </button>
-        <button className="topbar-button operations-button" onClick={openOperationsPage} title="Open Operations management">
-          ➕ Operations
-        </button>
-        <button className="topbar-button hairstyles-button" onClick={openHairstylesPage} title="Open Hairstyles management">
-          💇 Hairstyles
-        </button>
       </div>
+
       {/* ===== HEADER ===== */}
       <div className="timetable-header">
-        <button className="nav-button" onClick={goToPreviousMonth} title="Previous month">
+        <button className="nav-button" onClick={goToPreviousMonth} title={t('previousMonth')}>
           ←
         </button>
 
         <div className="month-title">
-          <h1>{monthNames[month]} {year}</h1>
+          <h1>{t(monthKey(month))} {year}</h1>
           <button className="today-button" onClick={goToToday}>
-            Today
+            {t('today')}
           </button>
         </div>
 
-        <button className="nav-button" onClick={goToNextMonth} title="Next month">
+        <button className="nav-button" onClick={goToNextMonth} title={t('nextMonth')}>
           →
         </button>
       </div>
 
       {/* ===== WEEK DAY HEADERS ===== */}
       <div className="weekdays">
-        {weekDays.map((day) => (
-          <div key={day} className="weekday">
+        {weekDays.map((day, idx) => (
+          <div key={idx} className="weekday">
             {day}
           </div>
         ))}
       </div>
 
       {/* ===== CALENDAR GRID ===== */}
-      {/* <div className="calendar-grid">
-        {days.map((day, index) => (
-          <div
-            key={index}
-            className={`day-cell ${!day ? 'empty' : ''} ${isToday(day) ? 'today' : ''}`}
-          >
-            {day && (
-              <>
-                <span className="day-number">{day}</span>
-                <button
-                  className="add-button"
-                  onClick={() => handleAddService(day)}
-                  title="Add service"
-                >
-                  +
-                </button>
-              </>
-            )}
-          </div>
-        ))}
-      </div> */}
       <div className="calendar-grid">
         {days.map((day, index) => {
           const dayServices = getServicesForDay(day);
@@ -354,26 +286,13 @@ const Timetable = () => {
                     <button
                       className="add-button"
                       onClick={() => handleAddService(day)}
-                      title="Add service"
+                      title={t('addService')}
                     >
                       +
                     </button>
                   </div>
-                  {/* <div className="day-services">
-                    {dayServices.map((service) => (
-                      <div key={service._id} className="service-record">
-                        <span className="service-time">
-                          {formatTimeRange(service.scheduledTime, service.duration)}
-                        </span>
-                        <span className="service-barber">
-                          {shortenName(service.barber?.name || 'Unknown')}
-                        </span>
-                      </div>
-                    ))}
-                  </div> */}
                   <div className="day-services">
                     {dayServices.map((service) => (
-                      // <div key={service._id} className="service-record">
                       <div
                         key={service._id}
                         className="service-record"
@@ -384,12 +303,12 @@ const Timetable = () => {
                           {formatTimeRange(service.scheduledTime, service.duration)}
                         </span>
                         <span className="service-barber">
-                          {shortenName(service.barber?.name || 'Unknown')}
+                          {shortenName(service.barber?.name || t('unknown'))}
                         </span>
                         <button
                           className="delete-record-button"
                           onClick={(e) => handleDeleteService(service._id, e)}
-                          title="Delete service"
+                          title={t('deleteService')}
                         >
                           ✕
                         </button>

@@ -11,6 +11,11 @@ export const serviceService = {
     });
     return response.data;
   },
+  
+  getAll: async (params = {}) => {
+    const response = await api.get('/services', { params });
+    return response.data;
+  },
 
   delete: async (id) => {
     const response = await api.delete(`/services/${id}`);
