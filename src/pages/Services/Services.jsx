@@ -2,21 +2,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import { serviceService } from '../../services/serviceService';
 import { barberService } from '../../services/barberService';
 import { clientService } from '../../services/clientService';
+import { useLanguage } from '../../i18n/LanguageContext';
+import { monthKey } from '../../i18n/translations';
 import Card from '../../components/common/Card';
 import Loader from '../../components/common/Loader';
 import './Services.css';
-
-const MONTH_NAMES = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December'
-];
-
-const formatLocalDate = (date) => {
-    const y = date.getFullYear();
-    const m = String(date.getMonth() + 1).padStart(2, '0');
-    const d = String(date.getDate()).padStart(2, '0');
-    return `${y}-${m}-${d}`;
-};
 
 const formatTimeRange = (startTime, duration) => {
     if (!startTime || !duration) return '';
@@ -26,13 +16,6 @@ const formatTimeRange = (startTime, duration) => {
     const endHours = Math.floor(endMinutes / 60) % 24;
     const endMins = endMinutes % 60;
     return `${startTime}-${String(endHours).padStart(2, '0')}:${String(endMins).padStart(2, '0')}`;
-};
-
-const formatDateShort = (isoDate) => {
-    const d = new Date(isoDate);
-    const day = String(d.getUTCDate()).padStart(2, '0');
-    const month = MONTH_NAMES[d.getUTCMonth()].slice(0, 3);
-    return `${day} ${month}`;
 };
 
 const Services = () => {
@@ -49,8 +32,33 @@ const Services = () => {
 
     const hasFetchedLists = useRef(false);
 
+    const { t } = useLanguage();
+
     const year = currentDate.getFullYear();
     const month = currentDate.getMonth();
+
+    // ===== Month name (translated) =====
+    const monthName = t(monthKey(month));
+
+    // ===== Format date short (translated month) =====
+    const formatDateShort = (isoDate) => {
+        const d = new Date(isoDate);
+        const day = String(d.getUTCDate()).padStart(2, '0');
+        const shortMonth = t(monthKey(d.getUTCMonth())).slice(0, 3);
+        return `${day} ${shortMonth}`;
+    };
+
+    // ===== Status translation =====
+    const statusKey = (status) => {
+        switch (status) {
+            case 'pending': return 'statusPending';
+            case 'in-progress': return 'statusInProgress';
+            case 'completed': return 'statusCompleted';
+            case 'cancelled': return 'statusCancelled';
+            case 'no-show': return 'statusNoShow';
+            default: return status;
+        }
+    };
 
     // ===== Load barbers + clients (once) =====
     useEffect(() => {
@@ -90,10 +98,10 @@ const Services = () => {
                 if (res.success) {
                     setServices(res.data);
                 } else {
-                    setError(res.message || 'Failed to load services');
+                    setError(res.message || t('failedToLoadServices'));
                 }
             } catch (err) {
-                setError(err.response?.data?.message || 'Error loading services');
+                setError(err.response?.data?.message || t('errorLoadingServices'));
             } finally {
                 setLoading(false);
             }
@@ -139,8 +147,8 @@ const Services = () => {
     if (loading) {
         return (
             <div className="services-page">
-                <h1>📋 Services Management</h1>
-                <Loader message="Loading services..." />
+                <h1>📋 {t('servicesManagement')}</h1>
+                <Loader message={t('loadingServices')} />
             </div>
         );
     }
@@ -148,8 +156,8 @@ const Services = () => {
     return (
         <div className="services-page">
             <div className="services-header">
-                <h1>📋 Services Management</h1>
-                <button className="close-button" onClick={() => window.close()} title="Close">
+                <h1>📋 {t('servicesManagement')}</h1>
+                <button className="close-button" onClick={() => window.close()} title={t('close')}>
                     ✕
                 </button>
             </div>
@@ -158,14 +166,14 @@ const Services = () => {
 
             {/* ===== Month navigation ===== */}
             <div className="month-nav">
-                <button className="nav-button" onClick={goToPreviousMonth} title="Previous month">
+                <button className="nav-button" onClick={goToPreviousMonth} title={t('previousMonth')}>
                     ←
                 </button>
                 <div className="month-title">
-                    <h2>{MONTH_NAMES[month]} {year}</h2>
-                    <button className="today-button" onClick={goToToday}>Today</button>
+                    <h2>{monthName} {year}</h2>
+                    <button className="today-button" onClick={goToToday}>{t('today')}</button>
                 </div>
-                <button className="nav-button" onClick={goToNextMonth} title="Next month">
+                <button className="nav-button" onClick={goToNextMonth} title={t('nextMonth')}>
                     →
                 </button>
             </div>
@@ -173,9 +181,9 @@ const Services = () => {
             {/* ===== Filters ===== */}
             <div className="filters-row">
                 <div className="filter-group">
-                    <label>Barber</label>
+                    <label>{t('barber')}</label>
                     <select value={filterBarber} onChange={(e) => setFilterBarber(e.target.value)}>
-                        <option value="all">All Barbers</option>
+                        <option value="all">{t('allBarbers')}</option>
                         {barbers.map((b) => (
                             <option key={b._id} value={b._id}>
                                 {b.firstName} {b.lastName}
@@ -185,9 +193,9 @@ const Services = () => {
                 </div>
 
                 <div className="filter-group">
-                    <label>Client</label>
+                    <label>{t('client')}</label>
                     <select value={filterClient} onChange={(e) => setFilterClient(e.target.value)}>
-                        <option value="all">All Clients</option>
+                        <option value="all">{t('allClients')}</option>
                         {clients.map((c) => (
                             <option key={c._id} value={c._id}>
                                 {c.firstName} {c.lastName}
@@ -200,20 +208,20 @@ const Services = () => {
             {/* ===== Summary ===== */}
             <div className="summary-bar">
                 <span className="summary-item">
-                    <strong>{filteredServices.length}</strong> services
+                    <strong>{filteredServices.length}</strong> {t('servicesCount')}
                 </span>
                 <span className="summary-item">
-                    Revenue: <strong>${totalRevenue.toFixed(2)}</strong>
+                    {t('revenue')}: <strong>${totalRevenue.toFixed(2)}</strong>
                 </span>
                 <span className="summary-item">
-                    Materials: <strong>${totalMaterials.toFixed(2)}</strong>
+                    {t('materialsCost')}: <strong>${totalMaterials.toFixed(2)}</strong>
                 </span>
             </div>
 
             {/* ===== Services list ===== */}
-            <Card title={`📋 Services (${filteredServices.length})`}>
+            <Card title={`📋 ${t('services')} (${filteredServices.length})`}>
                 {filteredServices.length === 0 ? (
-                    <p className="empty-text">No services found for this month.</p>
+                    <p className="empty-text">{t('noServicesFound')}</p>
                 ) : (
                     <div className="list-of-services">
                         {filteredServices.map((service) => (
@@ -230,9 +238,9 @@ const Services = () => {
                                         {formatTimeRange(service.scheduledTime, service.duration)}
                                     </div>
                                     <div className="service-row-people">
-                                        <span className="barber-name">{service.barber?.name || 'Unknown'}</span>
+                                        <span className="barber-name">{service.barber?.name || t('unknown')}</span>
                                         <span className="arrow">→</span>
-                                        <span className="client-name">{service.client?.name || 'Unknown'}</span>
+                                        <span className="client-name">{service.client?.name || t('unknown')}</span>
                                     </div>
                                     <div className="service-row-hairstyle">
                                         {service.hairstyle?.name || '—'}
@@ -241,7 +249,7 @@ const Services = () => {
                                         ${(service.pricing?.totalPrice || 0).toFixed(2)}
                                     </div>
                                     <span className={`service-status status-${service.status}`}>
-                                        {service.status}
+                                        {t(statusKey(service.status))}
                                     </span>
                                 </div>
                                 <div className="service-row-number">
