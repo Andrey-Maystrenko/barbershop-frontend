@@ -279,6 +279,125 @@ export const translations = {
 
         namePerson: 'Name',     // for barbers/clients
         nameThing: 'Name',      // for hairstyles/materials/operations
+
+        // ===== BARBERS MANAGEMENT =====
+        barbersManagement: 'Barbers Management',
+        addNewBarber: 'Add New Barber',
+        existingBarbers: 'Existing Barbers',
+        loadingBarbers: 'Loading barbers...',
+        noBarbersYet: 'No barbers yet. Click "Add New Barber" above.',
+
+        firstName: 'First Name',
+        lastName: 'Last Name',
+        email: 'Email',
+        phone: 'Phone',
+        experienceYears: 'Experience (years)',
+        specialization: 'Specialization',
+        bio: 'Bio',
+        active: 'Active',
+        inactive: 'Inactive',
+        yearsShort: 'yrs',
+
+        placeholderFirstName: 'e.g., John',
+        placeholderLastName: 'e.g., Doe',
+        placeholderEmail: 'john.doe@barbershop.com',
+        placeholderPhone: '+1-555-123-4567',
+        placeholderBio: 'Short bio (max 500 chars)',
+
+        createBarber: 'Create Barber',
+        barberCreated: 'Barber "{name}" created',
+        barberUpdated: 'Barber "{name}" updated',
+        barberDeleted: 'Barber "{name}" deleted',
+        confirmDeleteBarber: 'Delete "{name}"? This cannot be undone.',
+        failedToLoadBarbers: 'Failed to load barbers',
+        errorLoadingBarbers: 'Error loading barbers',
+        failedToCreateBarber: 'Failed to create barber',
+        errorCreatingBarber: 'Error creating barber',
+        failedToUpdateBarber: 'Failed to update barber',
+        errorUpdatingBarber: 'Error updating barber',
+        failedToDeleteBarber: 'Failed to delete barber',
+        errorDeletingBarber: 'Error deleting barber',
+
+        // ===== CLIENTS MANAGEMENT =====
+        clientsManagement: 'Clients Management',
+        addNewClient: 'Add New Client',
+        existingClients: 'Existing Clients',
+        loadingClients: 'Loading clients...',
+        noClientsYet: 'No clients yet. Click "Add New Client" above.',
+        visits: 'Visits',
+        spent: 'Spent',
+        createClient: 'Create Client',
+        clientCreated: 'Client "{name}" created',
+        clientUpdated: 'Client "{name}" updated',
+        clientDeleted: 'Client "{name}" deleted',
+        confirmDeleteClient: 'Delete "{name}"? This cannot be undone.',
+        failedToLoadClients: 'Failed to load clients',
+        errorLoadingClients: 'Error loading clients',
+        failedToCreateClient: 'Failed to create client',
+        errorCreatingClient: 'Error creating client',
+        failedToUpdateClient: 'Failed to update client',
+        errorUpdatingClient: 'Error updating client',
+        failedToDeleteClient: 'Failed to delete client',
+        errorDeletingClient: 'Error deleting client',
+
+        // ===== OPERATIONS MANAGEMENT =====
+        operationsManagement: 'Operations Management',
+        addNewOperation: 'Add New Operation',
+        existingOperations: 'Existing Operations',
+        loadingOperations: 'Loading operations...',
+        noOperationsYet: 'No operations yet. Click "Add New Operation" above.',
+        durationMinutes: 'Duration (minutes)',
+        difficulty: 'Difficulty',
+        createOperation: 'Create Operation',
+        operationCreated: 'Operation "{name}" created',
+        operationUpdated: 'Operation "{name}" updated',
+        operationDeleted: 'Operation "{name}" deleted',
+        confirmDeleteOperation: 'Delete "{name}"? This cannot be undone.',
+        failedToLoadOperations: 'Failed to load operations',
+        errorLoadingOperations: 'Error loading operations',
+        failedToCreateOperation: 'Failed to create operation',
+        errorCreatingOperation: 'Error creating operation',
+        failedToUpdateOperation: 'Failed to update operation',
+        errorUpdatingOperation: 'Error updating operation',
+        failedToDeleteOperation: 'Failed to delete operation',
+        errorDeletingOperation: 'Error deleting operation',
+        placeholderOperationName: 'e.g., Classic Haircut',
+        placeholderShortDescription: 'Short description (max 500 chars)',
+
+        // ===== HAIRSTYLES MANAGEMENT =====
+        hairstylesManagement: 'Hairstyles Management',
+        addNewHairstyle: 'Add New Hairstyle',
+        existingHairstyles: 'Existing Hairstyles',
+        loadingHairstyles: 'Loading hairstyles...',
+        noHairstylesYet: 'No hairstyles yet. Click "Add New Hairstyle" above.',
+        gender: 'Gender',
+        popularity: 'Popularity',
+        createHairstyle: 'Create Hairstyle',
+        hairstyleCreated: 'Hairstyle "{name}" created',
+        hairstyleUpdated: 'Hairstyle "{name}" updated',
+        hairstyleDeleted: 'Hairstyle "{name}" deleted',
+        confirmDeleteHairstyle: 'Delete "{name}"? This cannot be undone.',
+        failedToLoadHairstyles: 'Failed to load hairstyles',
+        errorLoadingHairstyles: 'Error loading hairstyles',
+        failedToCreateHairstyle: 'Failed to create hairstyle',
+        errorCreatingHairstyle: 'Error creating hairstyle',
+        failedToUpdateHairstyle: 'Failed to update hairstyle',
+        errorUpdatingHairstyle: 'Error updating hairstyle',
+        failedToDeleteHairstyle: 'Failed to delete hairstyle',
+        errorDeletingHairstyle: 'Error deleting hairstyle',
+        placeholderHairstyleName: 'e.g., Skin Fade',
+
+        // ===== ENUMS — GENDERS =====
+        enum_Men: 'Men',
+        enum_Women: 'Women',
+        enum_Kids: 'Kids',
+        enum_All: 'All',
+
+        // ===== ENUMS — DIFFICULTIES =====
+        enum_Beginner: 'Beginner',
+        enum_Intermediate: 'Intermediate',
+        enum_Advanced: 'Advanced',
+        enum_Expert: 'Expert',
     },
     ru: {
         // ===== TIMETABLE =====
@@ -561,6 +680,125 @@ export const translations = {
 
         namePerson: 'Имя',      // for barbers/clients
         nameThing: 'Название',  // for hairstyles/materials/operations
+
+        // ===== BARBERS MANAGEMENT =====
+        barbersManagement: 'Управление парикмахерами',
+        addNewBarber: 'Добавить парикмахера',
+        existingBarbers: 'Существующие парикмахеры',
+        loadingBarbers: 'Загрузка парикмахеров...',
+        noBarbersYet: 'Парикмахеров пока нет. Нажмите "Добавить парикмахера" выше.',
+
+        firstName: 'Имя',
+        lastName: 'Фамилия',
+        email: 'Email',
+        phone: 'Телефон',
+        experienceYears: 'Стаж (лет)',
+        specialization: 'Специализация',
+        bio: 'Биография',
+        active: 'Активен',
+        inactive: 'Неактивен',
+        yearsShort: 'лет',
+
+        placeholderFirstName: 'например, Иван',
+        placeholderLastName: 'например, Иванов',
+        placeholderEmail: 'ivanov@barbershop.com',
+        placeholderPhone: '+7 (999) 123-45-67',
+        placeholderBio: 'Краткая биография (макс. 500 символов)',
+
+        createBarber: 'Создать парикмахера',
+        barberCreated: 'Парикмахер "{name}" создан',
+        barberUpdated: 'Парикмахер "{name}" обновлён',
+        barberDeleted: 'Парикмахер "{name}" удалён',
+        confirmDeleteBarber: 'Удалить "{name}"? Это действие нельзя отменить.',
+        failedToLoadBarbers: 'Не удалось загрузить парикмахеров',
+        errorLoadingBarbers: 'Ошибка загрузки парикмахеров',
+        failedToCreateBarber: 'Не удалось создать парикмахера',
+        errorCreatingBarber: 'Ошибка создания парикмахера',
+        failedToUpdateBarber: 'Не удалось обновить парикмахера',
+        errorUpdatingBarber: 'Ошибка обновления парикмахера',
+        failedToDeleteBarber: 'Не удалось удалить парикмахера',
+        errorDeletingBarber: 'Ошибка удаления парикмахера',
+
+        // ===== CLIENTS MANAGEMENT =====
+        clientsManagement: 'Управление клиентами',
+        addNewClient: 'Добавить клиента',
+        existingClients: 'Существующие клиенты',
+        loadingClients: 'Загрузка клиентов...',
+        noClientsYet: 'Клиентов пока нет. Нажмите "Добавить клиента" выше.',
+        visits: 'Посещений',
+        spent: 'Потрачено',
+        createClient: 'Создать клиента',
+        clientCreated: 'Клиент "{name}" создан',
+        clientUpdated: 'Клиент "{name}" обновлён',
+        clientDeleted: 'Клиент "{name}" удалён',
+        confirmDeleteClient: 'Удалить "{name}"? Это действие нельзя отменить.',
+        failedToLoadClients: 'Не удалось загрузить клиентов',
+        errorLoadingClients: 'Ошибка загрузки клиентов',
+        failedToCreateClient: 'Не удалось создать клиента',
+        errorCreatingClient: 'Ошибка создания клиента',
+        failedToUpdateClient: 'Не удалось обновить клиента',
+        errorUpdatingClient: 'Ошибка обновления клиента',
+        failedToDeleteClient: 'Не удалось удалить клиента',
+        errorDeletingClient: 'Ошибка удаления клиента',
+
+        // ===== OPERATIONS MANAGEMENT =====
+        operationsManagement: 'Управление работами',
+        addNewOperation: 'Добавить работу',
+        existingOperations: 'Существующие работы',
+        loadingOperations: 'Загрузка работ...',
+        noOperationsYet: 'Работ пока нет. Нажмите "Добавить работу" выше.',
+        durationMinutes: 'Длительность (минут)',
+        difficulty: 'Сложность',
+        createOperation: 'Создать работу',
+        operationCreated: 'Работа "{name}" создана',
+        operationUpdated: 'Работа "{name}" обновлена',
+        operationDeleted: 'Работа "{name}" удалена',
+        confirmDeleteOperation: 'Удалить "{name}"? Это действие нельзя отменить.',
+        failedToLoadOperations: 'Не удалось загрузить работы',
+        errorLoadingOperations: 'Ошибка загрузки работ',
+        failedToCreateOperation: 'Не удалось создать работу',
+        errorCreatingOperation: 'Ошибка создания работы',
+        failedToUpdateOperation: 'Не удалось обновить работу',
+        errorUpdatingOperation: 'Ошибка обновления работы',
+        failedToDeleteOperation: 'Не удалось удалить работу',
+        errorDeletingOperation: 'Ошибка удаления работы',
+        placeholderOperationName: 'например, Классическая стрижка',
+        placeholderShortDescription: 'Краткое описание (макс. 500 символов)',
+
+        // ===== HAIRSTYLES MANAGEMENT =====
+        hairstylesManagement: 'Управление причёсками',
+        addNewHairstyle: 'Добавить причёску',
+        existingHairstyles: 'Существующие причёски',
+        loadingHairstyles: 'Загрузка причёсок...',
+        noHairstylesYet: 'Причёсок пока нет. Нажмите "Добавить причёску" выше.',
+        gender: 'Пол',
+        popularity: 'Популярность',
+        createHairstyle: 'Создать причёску',
+        hairstyleCreated: 'Причёска "{name}" создана',
+        hairstyleUpdated: 'Причёска "{name}" обновлена',
+        hairstyleDeleted: 'Причёска "{name}" удалена',
+        confirmDeleteHairstyle: 'Удалить "{name}"? Это действие нельзя отменить.',
+        failedToLoadHairstyles: 'Не удалось загрузить причёски',
+        errorLoadingHairstyles: 'Ошибка загрузки причёсок',
+        failedToCreateHairstyle: 'Не удалось создать причёску',
+        errorCreatingHairstyle: 'Ошибка создания причёски',
+        failedToUpdateHairstyle: 'Не удалось обновить причёску',
+        errorUpdatingHairstyle: 'Ошибка обновления причёски',
+        failedToDeleteHairstyle: 'Не удалось удалить причёску',
+        errorDeletingHairstyle: 'Ошибка удаления причёски',
+        placeholderHairstyleName: 'например, Фейд',
+
+        // ===== ENUMS — GENDERS =====
+        enum_Men: 'Мужчины',
+        enum_Women: 'Женщины',
+        enum_Kids: 'Дети',
+        enum_All: 'Все',
+
+        // ===== ENUMS — DIFFICULTIES =====
+        enum_Beginner: 'Начальный',
+        enum_Intermediate: 'Средний',
+        enum_Advanced: 'Продвинутый',
+        enum_Expert: 'Эксперт',
     },
 };
 
@@ -581,4 +819,11 @@ export const weekdayKey = (weekdayIndex) => {
         'weekday_thu', 'weekday_fri', 'weekday_sat',
     ];
     return keys[weekdayIndex];
+};
+
+// ===== Enum translation helper =====
+// Turns 'Beard Trim' → 'enum_Beard_Trim'
+export const enumKey = (value) => {
+    if (!value) return '';
+    return `enum_${value.replace(/\s+/g, '_')}`;
 };
