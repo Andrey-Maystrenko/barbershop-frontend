@@ -33,6 +33,7 @@ const Services = () => {
     const hasFetchedLists = useRef(false);
 
     const { t } = useLanguage();
+    const cur = t('currencySymbol');
 
     const year = currentDate.getFullYear();
     const month = currentDate.getMonth();
@@ -211,10 +212,10 @@ const Services = () => {
                     <strong>{filteredServices.length}</strong> {t('servicesCount')}
                 </span>
                 <span className="summary-item">
-                    {t('revenue')}: <strong>${totalRevenue.toFixed(2)}</strong>
+                    {t('revenue')}: <strong>{cur}{totalRevenue.toFixed(0)}</strong>
                 </span>
                 <span className="summary-item">
-                    {t('materialsCost')}: <strong>${totalMaterials.toFixed(2)}</strong>
+                    {t('materialsCost')}: <strong>{cur}{totalMaterials.toFixed(0)}</strong>
                 </span>
             </div>
 
@@ -246,7 +247,7 @@ const Services = () => {
                                         {service.hairstyle?.name || '—'}
                                     </div>
                                     <div className="service-row-price">
-                                        ${(service.pricing?.totalPrice || 0).toFixed(2)}
+                                        {cur}{(service.pricing?.totalPrice || 0).toFixed(0)}
                                     </div>
                                     <span className={`service-status status-${service.status}`}>
                                         {t(statusKey(service.status))}
